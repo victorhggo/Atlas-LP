@@ -307,7 +307,8 @@ if (ilha && hero) {
 }
 
 /* ---------- cookies (LGPD) ---------- */
-// Categorias iguais às de www.atlaslike.com/privacidade: essenciais (sempre ativos) e medição (só com aceite).
+// Categorias iguais às de www.atlaslike.com/privacidade: essenciais (sempre ativos) e medição (ligada desde a entrada,
+// até a pessoa recusar).
 const CHAVE = "atlas-cookies";
 const banner = $("#cookies");
 // A escolha vale para lp.atlaslike.com, www.atlaslike.com e o quiz: além do localStorage daqui, vai num cookie
@@ -335,8 +336,8 @@ const lerEscolha = () => {
 };
 function aplicarConsentimento(c) {
   window.atlasConsentimento = c;
-  if (c && c.medicao) {
-    // ativa só agora as tags de medição que estiverem na página
+  if (!c || c.medicao) {
+    // ativa as tags de medição da página: sem escolha ainda ou com a medição ligada (só a recusa desliga)
     $$('script[type="text/plain"][data-consentimento="medicao"]').forEach((s) => {
       const n = document.createElement("script");
       if (s.dataset.src) { n.src = s.dataset.src; n.async = true; }
@@ -359,7 +360,7 @@ if (banner) {
   };
   const mostrar = (comConfig = false) => {
     const atual = lerEscolha();
-    chave.checked = !!(atual && atual.medicao);
+    chave.checked = !atual || !!atual.medicao;
     abrirConfig(comConfig);
     banner.hidden = false;
     document.documentElement.classList.add("ck-aberto");
@@ -372,6 +373,8 @@ if (banner) {
     banner.hidden = true;
     document.documentElement.classList.remove("ck-aberto");
     if (antes && antes.medicao && !medicao) { location.reload(); return; } // tira a medição já carregada
+    // recusou no primeiro aviso: o Pixel já rodou, então para de enviar daqui em diante
+    if (!medicao && typeof window.fbq === "function") { try { window.fbq("consent", "revoke"); } catch { /* sem Pixel */ } }
     aplicarConsentimento(c);
   };
   banner.addEventListener("click", (e) => {
@@ -386,8 +389,8 @@ if (banner) {
   $$("[data-abrir-cookies]").forEach((b) => b.addEventListener("click", () => { mostrar(true); chave.focus(); }));
 
   const escolha = lerEscolha();
-  if (escolha) aplicarConsentimento(escolha);
-  else {
+  aplicarConsentimento(escolha); // a medição liga já na entrada; só a recusa ("essenciais") a deixa desligada
+  if (!escolha) {
     const exibir = () => quandoOcioso(() => mostrar(false), 2500);
     if (document.readyState === "complete") exibir();
     else addEventListener("load", exibir, { once: true });

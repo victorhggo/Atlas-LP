@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="/css/site.css">
   <script>document.documentElement.classList.add("js")</script>
   <script src="/js/origem.js" defer></script>
-  <script type="module" src="/js/site.js"></script>
+  <script type="module" src="/js/site.js?v=202612112300"></script>
 </head>
 <body class="interna">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -341,27 +341,27 @@
   <!-- ===== Cookies (LGPD) ===== -->
   <section class="cookies" id="cookies" aria-labelledby="cookies-titulo" hidden>
     <h2 class="cookies-titulo" id="cookies-titulo">Cookies, do seu jeito</h2>
-    <p class="cookies-txt">Usamos cookies essenciais para o site funcionar e lembrar esta escolha. Os de medição só entram se você aceitar: mostram como o site é usado e medem o resultado dos nossos anúncios com o Pixel da Meta. <a href="https://www.atlaslike.com/privacidade">Política de privacidade</a></p>
+    <p class="cookies-txt">Usamos cookies essenciais para o site funcionar e cookies de medição, que mostram como o site é usado e medem o resultado dos nossos anúncios com o Pixel da Meta. A medição já começa quando você entra. Se preferir, recuse. <a href="https://www.atlaslike.com/privacidade">Política de privacidade</a></p>
     <div class="cookies-config" id="cookies-config" hidden>
       <div class="ck-linha">
         <span><b>Essenciais</b><small>Mantêm o site funcionando e guardam a sua escolha sobre cookies. Por isso ficam sempre ativos.</small></span>
         <span class="ck-fixo">Sempre ativos</span>
       </div>
       <label class="ck-linha" for="ck-medicao">
-        <span><b>Medição</b><small>Mostram como o site é usado e medem o resultado dos nossos anúncios com o Pixel da Meta. Ficam desligados até você aceitar.</small></span>
+        <span><b>Medição</b><small>Mostram como o site é usado e medem o resultado dos nossos anúncios com o Pixel da Meta. Ficam ligados até você recusar.</small></span>
         <input type="checkbox" role="switch" class="ck-switch" id="ck-medicao">
       </label>
     </div>
     <div class="cookies-acoes">
       <button type="button" class="btn btn-texto btn-p" data-ck="configurar" aria-expanded="false" aria-controls="cookies-config">Configurar</button>
       <button type="button" class="btn btn-navy btn-p" data-ck="salvar" hidden>Salvar escolha</button>
-      <button type="button" class="btn btn-claro btn-p" data-ck="essenciais">Apenas os essenciais</button>
-      <button type="button" class="btn btn-navy btn-p" data-ck="aceitar">Aceitar todos</button>
+      <button type="button" class="btn btn-claro btn-p" data-ck="essenciais">Recusar</button>
+      <button type="button" class="btn btn-navy btn-p" data-ck="aceitar">Entendi</button>
     </div>
   </section>
 
-  <!-- Medição: tags entram como <script type="text/plain" data-consentimento="medicao"> e o js/site.js só as ativa
-       depois do aceite. Pixel da Meta (1810036790207944): só roda com "Aceitar todos" ou a medição ligada. -->
+  <!-- Medição: tags entram como <script type="text/plain" data-consentimento="medicao"> e o js/site.js as ativa
+       logo na entrada, a menos que a pessoa tenha recusado. Pixel da Meta (1810036790207944): para quando ela recusa. -->
   <script type="text/plain" data-consentimento="medicao">
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq.disablePushState=true;
