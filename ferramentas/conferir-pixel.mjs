@@ -1,4 +1,4 @@
-// Confere o Pixel da Meta nas 5 páginas e o comportamento do js/origem.js.
+// Confere o Pixel da Meta nas 5 páginas (PageView e Contact no clique do WhatsApp) e o comportamento do js/origem.js.
 // Uso: node ferramentas/conferir-pixel.mjs
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -18,6 +18,7 @@ for (const p of paginas) {
   const bl = comPixel[0] ? comPixel[0][1] : "";
   ok(/fbq\('set','autoConfig',false,'1810036790207944'\)/.test(bl) && bl.indexOf("autoConfig") < bl.indexOf("fbq('init'"), `${p}: autoConfig desligado antes do init`);
   ok(/fbq\.disablePushState\s*=\s*true/.test(bl) && bl.indexOf("disablePushState") < bl.indexOf("fbq('init'"), `${p}: disablePushState ligado antes do init`);
+  ok(/addEventListener\('click'/.test(bl) && bl.includes('a[href*="wa.me/"]') && bl.includes("fbq('track','Contact'"), `${p}: clique no WhatsApp manda Contact (dentro do bloco com consentimento)`);
   const fora = h.replace(/<script type="text\/plain" data-consentimento="medicao">[\s\S]*?<\/script>/g, "").replace(/<!--[\s\S]*?-->/g, "");
   ok(!/fbq\s*\(|fbevents|connect\.facebook\.net/.test(fora), `${p}: nenhum fbq/fbevents fora do bloco`);
   ok(/<script src="\/?js\/origem\.js(\?[^"]*)?" defer><\/script>/.test(h), `${p}: carrega js/origem.js`);

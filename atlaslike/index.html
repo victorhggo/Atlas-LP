@@ -368,6 +368,14 @@
     fbq('set','autoConfig',false,'1810036790207944');
     fbq('init','1810036790207944');
     fbq('track','PageView');
+    // Clique em qualquer botão do WhatsApp = evento padrão Contact (só depois do aceite, como o resto do bloco).
+    // content_name diz de onde veio o clique (seção da página); nada de dado pessoal.
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a[href*="wa.me/"],a[href*="api.whatsapp.com"],a[href*="chat.whatsapp.com"]');
+      if(!a)return;
+      var s=a.closest('[id]');
+      fbq('track','Contact',{content_name:(a.classList.contains('ilha-botao')?'botao-flutuante':(s&&s.id)||'pagina'),content_category:location.pathname});
+    },true);
   </script>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
